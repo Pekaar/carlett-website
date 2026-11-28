@@ -157,6 +157,8 @@
     'Noch {x} bis zum kostenlosen Versand.': ['Plus que {x} pour la livraison gratuite.', '{x} away from free shipping.'],
     'Kostenloser Versand in der Schweiz.': ['Livraison gratuite en Suisse.', 'Free shipping within Switzerland.'],
     'Zur Kasse': ['Passer à la caisse', 'Checkout'],
+    'Verkauf und Versand durch': ['Vente et expédition par', 'Sold and shipped by'],
+    'Die Kasse öffnet sich auf shopping-trolley.ch, dem offiziellen Carlett-Vertrieb in der Schweiz.': ["La caisse s'ouvre sur shopping-trolley.ch, le distributeur officiel de Carlett en Suisse.", 'Checkout opens on shopping-trolley.ch, the official Carlett distributor in Switzerland.'],
     'Vorschau: Die Kasse wird aktiv, sobald der Shop-Zugang eingetragen ist.': ["Aperçu : la caisse sera active dès que l'accès à la boutique sera configuré.", 'Preview: checkout goes live once the shop access is set up.'],
     'In der Vorschau ist die Kasse noch nicht verbunden.': ["Dans l'aperçu, la caisse n'est pas encore connectée.", 'Checkout is not connected in the preview yet.'],
     'Konnte nicht in den Warenkorb legen: ': ["Impossible d'ajouter au panier : ", 'Could not add to cart: '],

@@ -86,6 +86,7 @@
     sum.innerHTML = n ? '<div class="row"><span>' + T('Zwischensumme') + '</span><b>' + chf(total) + '</b></div>' +
       (total < 99 ? '<p class="note">' + T('Noch {x} bis zum kostenlosen Versand.', chf(99 - total)) + '</p>' : '<p class="note">' + T('Kostenloser Versand in der Schweiz.') + '</p>') +
       '<button class="btn" id="checkout">' + T('Zur Kasse') + ' <span class="arr">→</span></button>' +
+      '<div class="sold-by"><span>' + T('Verkauf und Versand durch') + '</span><img src="' + BASE + 'assets/img/st-logo.png" alt="shopping-trolley.ch" width="150" height="22"><small>' + T('Die Kasse öffnet sich auf shopping-trolley.ch, dem offiziellen Carlett-Vertrieb in der Schweiz.') + '</small></div>' +
       (LIVE ? '' : '<p class="note">' + T('Vorschau: Die Kasse wird aktiv, sobald der Shop-Zugang eingetragen ist.') + '</p>') : '';
     var co = $('#checkout');
     if (co) co.onclick = function () { if (LIVE && cart.checkoutUrl) location.href = cart.checkoutUrl; else toast(T('In der Vorschau ist die Kasse noch nicht verbunden.')); };
