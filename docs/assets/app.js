@@ -129,16 +129,14 @@
   }
   var track = $('#fav-track');
   PRODUCTS.forEach(function (p) { var c = productCard(p); cards.push(c); track.appendChild(c); });
-  /* Punkte: einer pro Produkt, der erste sichtbare ist hervorgehoben */
+  /* Punkte: einer pro Produkt; ganz rechts ist der letzte Punkt markiert */
   var dots = $('#fav-dots');
   function step() { var c = track.firstElementChild; return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20) : 1; }
-  function current() { return Math.min(PRODUCTS.length - 1, Math.round(track.scrollLeft / step())); }
-  dots.innerHTML = PRODUCTS.map(function (p, k) { return '<button type="button" aria-label="' + esc(p.title) + '"></button>'; }).join('');
+  dots.innerHTML = PRODUCTS.map(function (p) { return '<button type="button" aria-label="' + esc(p.title) + '"></button>'; }).join('');
   dots.querySelectorAll('button').forEach(function (b, k) { b.onclick = function () { track.scrollTo({ left: k * step(), behavior: 'smooth' }); }; });
   function paintDots() {
-    var i = current();
-    var maxStart = Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step()));
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) i = Math.max(i, maxStart);
+    var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    var i = atEnd ? PRODUCTS.length - 1 : Math.min(PRODUCTS.length - 1, Math.round(track.scrollLeft / step()));
     dots.querySelectorAll('button').forEach(function (b, k) { b.className = k === i ? 'on' : ''; });
   }
   document.querySelectorAll('.car-nav .arrow').forEach(function (b) {
