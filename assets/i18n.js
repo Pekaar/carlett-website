@@ -149,6 +149,7 @@
     'Schliessen': ['Fermer', 'Close'],
     /* ---- Texte aus dem Skript ---- */
     'In den Warenkorb': ['Ajouter au panier', 'Add to cart'],
+    'Details ansehen': ['Voir les détails', 'View details'],
     'Bewertungen': ['avis', 'reviews'],
     'Farbe': ['Couleur', 'Colour'],
     'Dein Warenkorb ist leer.': ['Votre panier est vide.', 'Your cart is empty.'],

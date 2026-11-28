@@ -32,7 +32,9 @@ window.CARLETT_PRODUCTS = [
     "img": "assets/img/p/lite-duo-violet.jpg",
     "id": "gid://shopify/ProductVariant/54491149664641"
    }
-  ]
+  ],
+  "handle": "einkaufstrolley-carlett-lite-duo",
+  "hover": "assets/img/p/lite-duo-2.jpg"
  },
  {
   "title": "Cube P",
@@ -66,7 +68,9 @@ window.CARLETT_PRODUCTS = [
     "img": "assets/img/p/cube-p-ruby.jpg",
     "id": "gid://shopify/ProductVariant/54491149533569"
    }
-  ]
+  ],
+  "handle": "einkaufstrolley-carlett-cube-p",
+  "hover": "assets/img/p/cube-p-2.jpg"
  },
  {
   "title": "Classic Duo",
@@ -107,7 +111,9 @@ window.CARLETT_PRODUCTS = [
     "img": "assets/img/p/classic-duo-ice.jpg",
     "id": "gid://shopify/ProductVariant/54491148255617"
    }
-  ]
+  ],
+  "handle": "einkaufstrolley-carlett-classic-duo",
+  "hover": "assets/img/p/classic-duo-2.jpg"
  },
  {
   "title": "Cube S",
@@ -141,7 +147,9 @@ window.CARLETT_PRODUCTS = [
     "img": "assets/img/p/cube-s-ruby.jpg",
     "id": "gid://shopify/ProductVariant/54491149926785"
    }
-  ]
+  ],
+  "handle": "einkaufstrolley-carlett-cube-s",
+  "hover": "assets/img/p/cube-s-2.jpg"
  },
  {
   "title": "Classic Family",
@@ -182,7 +190,9 @@ window.CARLETT_PRODUCTS = [
     "img": "assets/img/p/classic-family-denim.jpg",
     "id": "gid://shopify/ProductVariant/54491148419457"
    }
-  ]
+  ],
+  "handle": "einkaufstrolley-carlett-classic-family",
+  "hover": "assets/img/p/classic-family-2.jpg"
  },
  {
   "title": "Lite Style",
@@ -216,6 +226,8 @@ window.CARLETT_PRODUCTS = [
     "img": "assets/img/p/lite-style-violet.jpg",
     "id": "gid://shopify/ProductVariant/54491148747137"
    }
-  ]
+  ],
+  "handle": "einkaufstrolley-carlett-lite-style",
+  "hover": "assets/img/p/lite-style-2.jpg"
  }
 ];
