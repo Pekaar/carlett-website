@@ -340,3 +340,8 @@ body { font-size: 17px; }
 .sold-by img { width: 150px; height: auto; }
 .sold-by small { font-size: 12px; color: var(--muted); max-width: 300px; }
 .dots button.on { background: var(--ink); }
+
+/* Kundenstimme mit Bild */
+.quote.has-img { grid-template-columns: 80px 1fr; align-items: center; gap: 16px; }
+.quote.has-img > img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+.quote .q-body { display: grid; gap: 10px; min-width: 0; }

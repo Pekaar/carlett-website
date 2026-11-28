@@ -143,6 +143,7 @@
     'Carlett im Supermarkt': ['Carlett au supermarché', 'Carlett in the supermarket'],
     'Carlett an einem sonnigen Tag': ['Carlett par une journée ensoleillée', 'Carlett on a sunny day'],
     'Carlett im Alltag': ['Carlett au quotidien', 'Carlett in everyday life'],
+    'Hund im Carlett-Hundewagen': ['Chien dans la poussette Carlett', 'Dog in a Carlett pet stroller'],
     'Rechtliches': ['Informations légales', 'Legal'],
     'Zahlungsarten': ['Moyens de paiement', 'Payment methods'],
     'Rechnung': ['Facture', 'Invoice'],
