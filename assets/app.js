@@ -96,32 +96,38 @@
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 3500); }
 
   /* ---------- Favoriten ---------- */
+  function productUrl(handle, variantGid) {
+    var l = window.I18N ? window.I18N.lang() : 'de';
+    var v = String(variantGid || '').split('/').pop();
+    return 'https://www.shopping-trolley.ch' + (l === 'de' ? '' : '/' + l) + '/products/' + handle + (v ? '?variant=' + v : '');
+  }
+  var cards = [];
   function productCard(p) {
     var el = document.createElement('article'); el.className = 'prod';
     var cur = p.variants[0];
     function paint() {
-      el.querySelector('.ph img:not(.ph-hover)').src = BASE + cur.img;
-      el.querySelector('.ph img:not(.ph-hover)').alt = p.title + ' – ' + cur.color;
+      el.querySelector('.ph img').src = BASE + cur.img;
+      el.querySelector('.ph img').alt = p.title + ' – ' + cur.color;
       el.querySelector('.price').innerHTML = chf(cur.price) + (cur.compareAt && Number(cur.compareAt) > Number(cur.price) ? '<s>' + chf(cur.compareAt) + '</s>' : '');
       el.querySelectorAll('.swatches button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.color === cur.color); });
+      var url = productUrl(p.handle, cur.id);
+      el.querySelectorAll('a.ph, a.plink').forEach(function (l) { l.href = url; });
     }
-    el.innerHTML = '<div class="ph"><img src="" alt="" loading="lazy">' + (p.hover ? '<img class="ph-hover" src="' + BASE + p.hover + '" alt="" loading="lazy">' : '') + '</div>' +
+    el.innerHTML = '<a class="ph" target="_blank" rel="noopener"><img src="" alt="" loading="lazy"></a>' +
       '<div class="meta"><span class="stars">★★★★★</span>' + (p.reviews ? p.reviews + ' <span data-t="Bewertungen">' + T('Bewertungen') + '</span>' : '') + '</div>' +
-      '<h3>' + esc(p.title) + '</h3><div class="price"></div>' +
+      '<h3><a class="plink" target="_blank" rel="noopener">' + esc(p.title) + '</a></h3><div class="price"></div>' +
       '<div class="swatches" role="group" aria-label="' + T('Farbe') + '">' + p.variants.map(function (v) { return '<button data-color="' + esc(v.color) + '">' + esc(v.color) + '</button>'; }).join('') + '</div>' +
-      '<button class="more" type="button"><span data-t="Details ansehen">' + T('Details ansehen') + '</span></button>' +
       '<button class="btn add"><span data-t="In den Warenkorb">' + T('In den Warenkorb') + '</span> <span class="arr">→</span></button>';
     el.querySelectorAll('.swatches button').forEach(function (b) {
       b.onclick = function () { cur = p.variants.filter(function (v) { return v.color === b.dataset.color; })[0]; paint(); };
     });
-    function details() { openProduct({ handle: p.handle, title: p.title, fallback: p, color: cur.color }); }
-    el.querySelector('.ph').onclick = details; el.querySelector('h3').onclick = details; el.querySelector('.more').onclick = details;
     el.querySelector('.add').onclick = function () { add({ id: cur.id, title: p.title, color: cur.color, price: Number(cur.price), img: BASE + cur.img }); };
     paint();
+    el._paint = paint;
     return el;
   }
   var track = $('#fav-track');
-  PRODUCTS.forEach(function (p) { track.appendChild(productCard(p)); });
+  PRODUCTS.forEach(function (p) { var c = productCard(p); cards.push(c); track.appendChild(c); });
   var dots = $('#fav-dots');
   function pages() { var per = Math.max(1, Math.round(track.clientWidth / (track.firstElementChild ? track.firstElementChild.clientWidth : 1))); return Math.max(1, Math.ceil(PRODUCTS.length / per)); }
   function paintDots() {
@@ -135,54 +141,6 @@
   window.addEventListener('resize', paintDots); paintDots();
 
   /* ---------- Kollektionen: öffnen in neuem Tab auf shopping-trolley.ch (Links im HTML) ---------- */
-
-  /* ---------- Produktansicht ---------- */
-  var pm = { el: $('#pmodal'), bg: $('#pmodal-bg') };
-  function closeProduct() { pm.el.hidden = true; pm.bg.hidden = true; document.body.style.overflow = ''; }
-  function showProduct(d, color) {
-    // d: {title, descriptionHtml, images:[url], variants:[{id,color,price,compareAt,img,available}]}
-    $('#pm-title').textContent = d.title;
-    $('#pm-desc').innerHTML = d.descriptionHtml || '';
-    var imgs = d.images.slice();
-    d.variants.forEach(function (v) { if (v.img && imgs.indexOf(v.img) < 0) imgs.unshift(v.img); });
-    var main = $('#pm-img'), th = $('#pm-thumbs');
-    function setImg(u) { main.src = u; main.alt = d.title; th.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.u === u); }); }
-    th.innerHTML = imgs.map(function (u) { return '<button type="button" data-u="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join('');
-    th.querySelectorAll('button').forEach(function (b) { b.onclick = function () { setImg(b.dataset.u); }; });
-    var cur = d.variants.filter(function (v) { return v.color === color; })[0] || d.variants[0];
-    var sw = $('#pm-swatches');
-    sw.setAttribute('aria-label', T('Farbe'));
-    var multi = d.variants.length > 1;
-    sw.innerHTML = multi ? d.variants.map(function (v) { return '<button type="button" data-color="' + esc(v.color) + '"' + (v.available === false ? ' style="opacity:.45"' : '') + '>' + esc(v.color) + '</button>'; }).join('') : '';
-    function paint() {
-      $('#pm-price').innerHTML = chf(cur.price) + (cur.compareAt && Number(cur.compareAt) > Number(cur.price) ? ' <s>' + chf(cur.compareAt) + '</s>' : '');
-      sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.color === cur.color); });
-      if (cur.img) setImg(cur.img); else if (imgs[0]) setImg(imgs[0]);
-      var add = $('#pm-add'); add.disabled = cur.available === false;
-      add.querySelector('span').textContent = cur.available === false ? T('ausverkauft') : T('In den Warenkorb');
-    }
-    sw.querySelectorAll('button').forEach(function (b) { b.onclick = function () { cur = d.variants.filter(function (v) { return v.color === b.dataset.color; })[0]; paint(); }; });
-    $('#pm-add').onclick = function () { closeProduct(); add({ id: cur.id, title: d.title, color: multi ? cur.color : '', price: Number(cur.price), img: cur.img || imgs[0] }); };
-    paint();
-    pm.el.hidden = false; pm.bg.hidden = false; document.body.style.overflow = 'hidden'; $('#pm-close').focus();
-  }
-  function openProduct(o) {
-    if (!LIVE) {
-      if (!o.fallback) { toast(T('In der Vorschau ist die Kasse noch nicht verbunden.')); return; }
-      var f = o.fallback;
-      showProduct({ title: f.title, descriptionHtml: '', images: [], variants: f.variants.map(function (v) { return { id: v.id, color: v.color, price: v.price, compareAt: v.compareAt, img: BASE + v.img }; }) }, o.color);
-      return;
-    }
-    sf('query($h:String!){product(handle:$h){title descriptionHtml images(first:20){nodes{url}} variants(first:50){nodes{id title availableForSale price{amount} compareAtPrice{amount} image{url}}}}}', { h: o.handle })
-      .then(function (r) {
-        var p = r.product;
-        if (!p) { toast(T('Die Produkte konnten nicht geladen werden ({x}).', o.title)); return; }
-        showProduct({ title: p.title, descriptionHtml: p.descriptionHtml, images: p.images.nodes.map(function (i) { return i.url; }),
-          variants: p.variants.nodes.map(function (v) { return { id: v.id, color: v.title === 'Default Title' ? '' : v.title, price: v.price.amount, compareAt: v.compareAtPrice && v.compareAtPrice.amount, img: v.image && v.image.url, available: v.availableForSale }; }) }, o.color);
-      }).catch(function (e) { toast(T('Die Produkte konnten nicht geladen werden ({x}).', e.message)); });
-  }
-  $('#pm-close').onclick = closeProduct; pm.bg.onclick = closeProduct;
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pm.el.hidden) closeProduct(); });
 
   /* ---------- Vergleich ---------- */
   var rows = ['Reflektoren', 'Thermofach', 'Verstellbarer Griff', 'Schieben & ziehen', 'Stabilität auf 4 Rädern', 'Schwenkbare Vorderräder', 'Integrierte Bremsen'];
@@ -220,6 +178,7 @@
 
   document.addEventListener('langchange', function () {
     paintCompare(); render();
+    cards.forEach(function (c) { if (c._paint) c._paint(); });
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T(el.dataset.t); });
     document.querySelectorAll('.swatches').forEach(function (el) { el.setAttribute('aria-label', T('Farbe')); });
   });
