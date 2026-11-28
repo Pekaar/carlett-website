@@ -332,4 +332,4 @@ body { font-size: 17px; }
 /* Zweites Bild beim Darüberfahren (wie shopping-trolley.ch) */
 .prod .ph { position: relative; overflow: hidden; border-radius: 8px; }
 .prod .ph .ph-hover { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; opacity: 0; transition: opacity .35s; }
-@media (hover: hover) { .prod:hover .ph .ph-hover { opacity: 1; } }
+@media (hover: hover) { .prod .ph:hover .ph-hover { opacity: 1; } }
