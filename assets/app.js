@@ -134,41 +134,7 @@
   track.addEventListener('scroll', function () { requestAnimationFrame(paintDots); });
   window.addEventListener('resize', paintDots); paintDots();
 
-  /* ---------- Kollektionen ---------- */
-  document.querySelectorAll('[data-collection]').forEach(function (b) {
-    b.onclick = function () {
-      var name = T(b.dataset.name);
-      $('#drawer-title').textContent = name;
-      var box = $('#cart-lines'), sum = $('#cart-sum');
-      sum.innerHTML = '<button class="btn" id="to-cart">' + T('Zum Warenkorb') + '</button>';
-      $('#to-cart').onclick = function () { render(); };
-      openDrawer();
-      if (!LIVE) {
-        box.innerHTML = '<p class="note">' + esc(T('Vorschau: Hier erscheinen die Produkte der Kollektion «{x}» direkt aus dem Shop, sobald der Zugang eingetragen ist. Bis dahin findest du die Favoriten weiter oben.', name)) + '</p>';
-        return;
-      }
-      box.innerHTML = '<p class="note">' + T('Lädt …') + '</p>';
-      sf('query($h:String!){collection(handle:$h){products(first:50){nodes{title handle variants(first:30){nodes{id title availableForSale price{amount} image{url}}}}}}}', { h: b.dataset.collection })
-        .then(function (d) {
-          box.innerHTML = '';
-          var list = d.collection ? d.collection.products.nodes : [];
-          if (!list.length) { box.innerHTML = '<p class="note">' + T('In dieser Kollektion sind gerade keine Produkte verfügbar.') + '</p>'; return; }
-          list.forEach(function (p) {
-            p.variants.nodes.forEach(function (v) {
-              var el = document.createElement('div'); el.className = 'line';
-              var color = v.title === 'Default Title' ? '' : v.title;
-              el.innerHTML = '<img src="' + esc(v.image ? v.image.url : '') + '" alt="" style="cursor:pointer"><div><b><a href="#" class="plink">' + esc(p.title) + '</a></b><br>' + esc(color) + '<br>' + chf(v.price.amount) + '</div>';
-              var openIt = function (e) { e.preventDefault(); openProduct({ handle: p.handle, title: p.title, color: color }); };
-              el.querySelector('.plink').onclick = openIt; el.querySelector('img').onclick = openIt;
-              var btn = document.createElement('button'); btn.className = 'btn'; btn.style.padding = '10px 14px'; btn.textContent = v.availableForSale ? '+' : T('ausverkauft');
-              btn.disabled = !v.availableForSale; btn.setAttribute('aria-label', p.title + ' ' + color + ' in den Warenkorb');
-              btn.onclick = function () { add({ id: v.id, title: p.title, color: color, price: Number(v.price.amount), img: v.image && v.image.url }); };
-              el.appendChild(btn); box.appendChild(el);
-            });
-          });
-        }).catch(function (e) { box.innerHTML = '<p class="note">' + esc(T('Die Produkte konnten nicht geladen werden ({x}).', e.message)) + '</p>'; });
-    };
-  });
+  /* ---------- Kollektionen: öffnen in neuem Tab auf shopping-trolley.ch (Links im HTML) ---------- */
 
   /* ---------- Produktansicht ---------- */
   var pm = { el: $('#pmodal'), bg: $('#pmodal-bg') };

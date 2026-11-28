@@ -234,6 +234,9 @@
     headNodes.forEach(function (o) { o.el.innerHTML = lang === 'de' ? o.de : HEAD[o.key][IDX[lang]]; });
     document.title = META[lang].title;
     var d = document.querySelector('meta[name="description"]'); if (d) d.content = META[lang].desc || descDe;
+    document.querySelectorAll('a[data-shop]').forEach(function (a) {
+      a.href = a.href.replace(/shopping-trolley\.ch(\/(fr|en))?\/collections/, 'shopping-trolley.ch' + META[lang].policy + '/collections');
+    });
     document.querySelectorAll('a[data-policy]').forEach(function (a) {
       a.href = a.href.replace(/shopping-trolley\.ch(\/(fr|en))?\/policies/, 'shopping-trolley.ch' + META[lang].policy + '/policies');
     });
