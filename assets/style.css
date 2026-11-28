@@ -15,7 +15,7 @@
   --blue: #3c619e;
   --font: "Jost", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
   --wrap: 1240px;
-  --radius: 0px;
+  --radius: 10px;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -266,16 +266,25 @@ section { padding-block: 64px; }
 .compare .cell:not(.brand):not(.head) { box-shadow: none; border: 1px solid #ededed; }
 .faq details { border-color: #d6d6d6; }
 
-/* Farben, Schriften und Formen wie carlett.ch (Theme «Impact»): Weiss, Schwarz #1a1a1a, Blau #3c619e als Akzent, eckige Formen, Überschriften in Poppins */
+/* Farben, Schriften und Formen wie carlett.ch (Theme «Impact»): Weiss, Schwarz #1a1a1a, Blau #3c619e als Akzent, runde Formen wie shopping-trolley.ch, Überschriften in Poppins */
 h1, h2, h3, .sec-head h2, .final h2 { font-family: var(--head); font-weight: 700; letter-spacing: -.01em; }
 .sec-head h2 em, .accent, .final h2 em { color: var(--blue); font-weight: 700; }
 .eyebrow { color: var(--blue); }
 body { font-size: 17px; }
-.btn, .step, .coll, .prod, .review-card, .quote, .faq details, .compare .cell, .compare .brand.first, .compare .brand.last, .compare .brand.first span, .lang, .gallery img, .hero-card { border-radius: 0; }
-.swatches button { border-radius: 0; }
-.car-nav button.arrow, .play { border-radius: 0; }
 .trust svg { color: var(--ink); }
 .badge { background: var(--blue); }
 .dots span.on { background: var(--ink); }
 .faq details[open] summary::after { background: var(--ink); }
-.step .num { border-radius: 0; }
+
+/* Sprachwahl */
+.langsel { position: relative; }
+.lang { cursor: pointer; font-family: inherit; }
+.lang .chev { width: 10px; height: 6px; color: var(--ink); }
+.lang .flag { background-size: cover; background-position: center; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px 0; background: var(--white); border: 1px solid var(--line); min-width: 150px; z-index: 30; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.langsel.up .lang-menu { top: auto; bottom: calc(100% + 6px); left: 0; right: auto; }
+.lang-menu a { display: block; padding: 8px 14px; text-decoration: none; color: var(--ink); }
+.lang-menu a:hover, .lang-menu a[aria-current="true"] { background: #f2f2f2; }
+.footer .lang { color: var(--ink); }
+.compare .brand.first { border-radius: 14px 14px 0 0; }
+.compare .brand.last { border-radius: 0 0 14px 14px; }
