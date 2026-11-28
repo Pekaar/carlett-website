@@ -313,3 +313,4 @@ body { font-size: 17px; }
 .compare.v-stripes .cell { position: relative; z-index: 2; }
 
 .compare .cmp-end { height: 6px; }
+.trust .trust-img { width: 25px; height: 25px; flex: none; filter: brightness(0); }

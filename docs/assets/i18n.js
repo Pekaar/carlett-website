@@ -9,7 +9,7 @@
     'Schweizer Versand': ['Expédition depuis la Suisse', 'Shipped from Switzerland'],
     '3 Jahre Herstellergarantie': ['3 ans de garantie fabricant', '3-year manufacturer warranty'],
     '14 Tage Rückgaberecht': ['14 jours pour retourner', '14-day returns'],
-    'Komfort durchdacht': ['Le confort bien pensé', 'Comfort, thought through'],
+    'Autorisierter Carlett-Händler': ['Revendeur Carlett agréé', 'Authorised Carlett dealer'],
     /* ---- Hero ---- */
     'von Carlett-Kunden geliebt': ['adoré par les clients Carlett', 'loved by Carlett customers'],
     'Mit Carlett komfortabel durchs Leben': ['Avec Carlett, le confort au quotidien', 'Go through life in comfort with Carlett'],
