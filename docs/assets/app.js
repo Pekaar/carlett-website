@@ -129,14 +129,20 @@
   }
   var track = $('#fav-track');
   PRODUCTS.forEach(function (p) { var c = productCard(p); cards.push(c); track.appendChild(c); });
+  /* Punkte: einer pro Produkt, der erste sichtbare ist hervorgehoben */
   var dots = $('#fav-dots');
-  function pages() { var per = Math.max(1, Math.round(track.clientWidth / (track.firstElementChild ? track.firstElementChild.clientWidth : 1))); return Math.max(1, Math.ceil(PRODUCTS.length / per)); }
+  function step() { var c = track.firstElementChild; return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20) : 1; }
+  function current() { return Math.min(PRODUCTS.length - 1, Math.round(track.scrollLeft / step())); }
+  dots.innerHTML = PRODUCTS.map(function (p, k) { return '<button type="button" aria-label="' + esc(p.title) + '"></button>'; }).join('');
+  dots.querySelectorAll('button').forEach(function (b, k) { b.onclick = function () { track.scrollTo({ left: k * step(), behavior: 'smooth' }); }; });
   function paintDots() {
-    var n = pages(), i = Math.round(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth) * (n - 1)) || 0;
-    dots.innerHTML = ''; for (var k = 0; k < n; k++) { var s = document.createElement('span'); if (k === i) s.className = 'on'; dots.appendChild(s); }
+    var i = current();
+    var maxStart = Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step()));
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) i = Math.max(i, maxStart);
+    dots.querySelectorAll('button').forEach(function (b, k) { b.className = k === i ? 'on' : ''; });
   }
   document.querySelectorAll('.car-nav .arrow').forEach(function (b) {
-    b.onclick = function () { track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth, behavior: 'smooth' }); };
+    b.onclick = function () { track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: 'smooth' }); };
   });
   track.addEventListener('scroll', function () { requestAnimationFrame(paintDots); });
   window.addEventListener('resize', paintDots); paintDots();
