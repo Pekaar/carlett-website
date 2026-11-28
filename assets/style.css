@@ -199,7 +199,7 @@ section { padding-block: 64px; }
 .footer { background: var(--ink); color: var(--white); padding-block: 50px; }
 .footer .wrap { display: grid; gap: 40px; }
 .f-top { display: grid; justify-items: center; gap: 14px; }
-.f-top img { width: 220px; filter: brightness(0) invert(1); }
+.f-top img { width: 220px; }
 .f-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 48px; }
 .f-links a { text-decoration: none; }
 .f-links a:hover { text-decoration: underline; }
