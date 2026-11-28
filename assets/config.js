@@ -4,6 +4,6 @@
    (Storefront-API-Zugangstoken, öffentlich – darf im Code stehen). */
 window.CARLETT_CONFIG = {
   shop: 'ccd531.myshopify.com',
-  storefrontToken: '',          // hier eintragen, dann sind Warenkorb und Kasse live
+  storefrontToken: 'bf09ba3508cabb2478c7d16e71d17e16',          // hier eintragen, dann sind Warenkorb und Kasse live
   apiVersion: '2026-10'
 };
