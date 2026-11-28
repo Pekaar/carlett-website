@@ -298,3 +298,16 @@ body { font-size: 17px; }
 .compare .brand-logo img { width: 110px; margin: 0 auto; }
 .compare .cell:not(.brand):not(.head) { background: var(--white); }
 .compare .head { position: relative; z-index: 1; }
+
+/* Zeilen-Varianten der Vergleichstabelle (Klasse am #compare) */
+.compare .row-band { display: none; }
+.compare.v-lines .cell:not(.head) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.compare.v-lines .row-band { display: block; border-bottom: 1px solid #e3e3e3; z-index: 1; margin: 0 -10px -5px; }
+.compare.v-lines { row-gap: 0; }
+.compare.v-lines .cell { min-height: 64px; position: relative; z-index: 2; }
+.compare.v-stripes .cell:not(.head) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.compare.v-stripes .row-band { display: block; background: #f5f5f5; border-radius: 10px; margin: 0 -10px; }
+.compare.v-stripes .row-band.odd { background: transparent; }
+.compare.v-stripes .brand-col { background: transparent; z-index: 1; }
+.compare.v-stripes { row-gap: 4px; }
+.compare.v-stripes .cell { position: relative; z-index: 2; }

@@ -177,6 +177,7 @@
       '<div class="cell head" role="columnheader" style="grid-column:3;grid-row:1">' + T('Klassische Trolleys') + '</div>';
     rows.forEach(function (r, i) {
       var g = 'grid-row:' + (i + 2);
+      html += '<div class="row-band' + (i % 2 ? ' odd' : '') + '" style="grid-column:1 / -1;' + g + '" aria-hidden="true"></div>';
       html += '<div class="cell" role="rowheader" style="grid-column:1;' + g + '">' + esc(T(r)) + '</div>' +
         '<div class="cell brand" role="cell" style="grid-column:2;' + g + '"><span class="yes" aria-label="' + T('ja') + '">✓</span></div>' +
         '<div class="cell" role="cell" style="grid-column:3;' + g + '">' +
