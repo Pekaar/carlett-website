@@ -311,3 +311,5 @@ body { font-size: 17px; }
 .compare.v-stripes .brand-col { background: transparent; z-index: 1; }
 .compare.v-stripes { row-gap: 4px; }
 .compare.v-stripes .cell { position: relative; z-index: 2; }
+
+.compare .cmp-end { height: 6px; }
