@@ -288,3 +288,13 @@ body { font-size: 17px; }
 .footer .lang { color: var(--ink); }
 .compare .brand.first { border-radius: 14px 14px 0 0; }
 .compare .brand.last { border-radius: 0 0 14px 14px; }
+
+/* Vergleich: Carlett-Spalte als durchgehende Karte hinter den Zeilen */
+.compare { position: relative; }
+.compare .brand-col { border: 2px solid var(--ink); border-radius: 16px; background: var(--white); box-shadow: 0 10px 30px rgba(26,26,26,.10); }
+.compare-scroll { padding: 4px 4px 24px; }
+.compare .cell.brand, .compare .brand.first, .compare .brand.last { background: transparent; border: 0; border-radius: 0; box-shadow: none; position: relative; z-index: 1; }
+.compare .brand-logo { display: block; padding: 6px 10px; }
+.compare .brand-logo img { width: 110px; margin: 0 auto; }
+.compare .cell:not(.brand):not(.head) { background: var(--white); }
+.compare .head { position: relative; z-index: 1; }

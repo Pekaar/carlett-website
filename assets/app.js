@@ -170,10 +170,16 @@
   var classic = [true, false, false, false, false, false, false];
   var cmp = $('#compare');
   function paintCompare() {
-    var html = '<div class="cell head" role="columnheader"></div><div class="cell brand first" role="columnheader"><span><img src="' + BASE + 'assets/img/partner2.png" alt="Carlett"></span></div><div class="cell head" role="columnheader">' + T('Klassische Trolleys') + '</div>';
+    var n = rows.length + 1;
+    var html = '<div class="brand-col" style="grid-column:2;grid-row:1 / span ' + n + '" aria-hidden="true"></div>' +
+      '<div class="cell head" role="columnheader" style="grid-column:1;grid-row:1"></div>' +
+      '<div class="cell brand head" role="columnheader" style="grid-column:2;grid-row:1"><span class="brand-logo"><img src="' + BASE + 'assets/img/partner2.png" alt="Carlett"></span></div>' +
+      '<div class="cell head" role="columnheader" style="grid-column:3;grid-row:1">' + T('Klassische Trolleys') + '</div>';
     rows.forEach(function (r, i) {
-      var last = i === rows.length - 1 ? ' last' : '';
-      html += '<div class="cell" role="rowheader">' + esc(T(r)) + '</div><div class="cell brand' + last + '" role="cell"><span class="yes" aria-label="' + T('ja') + '">✓</span></div><div class="cell" role="cell">' +
+      var g = 'grid-row:' + (i + 2);
+      html += '<div class="cell" role="rowheader" style="grid-column:1;' + g + '">' + esc(T(r)) + '</div>' +
+        '<div class="cell brand" role="cell" style="grid-column:2;' + g + '"><span class="yes" aria-label="' + T('ja') + '">✓</span></div>' +
+        '<div class="cell" role="cell" style="grid-column:3;' + g + '">' +
         (classic[i] ? '<span class="yes" aria-label="' + T('ja') + '">✓</span>' : '<span class="no" aria-label="' + T('nein') + '">✕</span>') + '</div>';
     });
     cmp.innerHTML = html;
