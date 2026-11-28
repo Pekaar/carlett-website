@@ -204,5 +204,14 @@
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T(el.dataset.t); });
     document.querySelectorAll('.swatches').forEach(function (el) { el.setAttribute('aria-label', T('Farbe')); });
   });
+  /* Vertrauensleiste: Punkte verdoppeln, damit das Band auf dem Handy nahtlos durchläuft */
+  (function () {
+    var ul = document.querySelector('.trust ul');
+    if (!ul) return;
+    Array.prototype.slice.call(ul.children).forEach(function (li) {
+      var c = li.cloneNode(true); c.classList.add('dup'); c.setAttribute('aria-hidden', 'true'); ul.appendChild(c);
+    });
+  })();
+
   restore().then(render);
 })();

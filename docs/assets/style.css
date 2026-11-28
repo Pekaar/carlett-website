@@ -227,7 +227,6 @@ section { padding-block: 64px; }
 /* ---------- schmale Bildschirme ---------- */
 @media (max-width: 1000px) {
   .track { grid-auto-columns: calc((100% - 20px) / 2); }
-  .trust li:nth-child(n+3) { display: none; }
   .benefits { grid-template-columns: 1fr 1fr; }
   .benefits .ring { grid-column: 1 / -1; grid-row: 1; max-width: 420px; margin: 0 auto; }
   .benefits .col { gap: 28px; }
@@ -241,8 +240,6 @@ section { padding-block: 64px; }
   .iwt.rev .iwt-media { order: 0; }
   .hero-card { min-height: 0; align-items: flex-end; background-image: url("img/carlett_landing_headbild_mobile_verlauf.jpg"); background-position: top center; }
   .hero-inner { padding-top: 260px; }
-  .trust li:nth-child(n+2) { display: none; }
-  .trust ul { justify-content: center; }
   .lang span.txt { display: none; }
   .gallery { grid-auto-columns: 70%; }
 }
@@ -314,3 +311,15 @@ body { font-size: 17px; }
 
 .compare .cmp-end { height: 6px; }
 .trust .trust-img { width: 25px; height: 25px; flex: none; filter: brightness(0); }
+
+/* Vertrauensleiste auf schmalen Bildschirmen: läuft als Band durch (wie shopping-trolley.ch) */
+.trust { overflow: hidden; }
+@media (max-width: 1000px) {
+  .trust ul { width: max-content; max-width: none; justify-content: flex-start; gap: 0; padding-left: 0; padding-right: 0; animation: trust-run 28s linear infinite; }
+  .trust li { padding: 0 22px; }
+  .trust li + li { border-left: 1px solid var(--line); padding-left: 22px; }
+  .trust:hover ul { animation-play-state: paused; }
+}
+@keyframes trust-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .trust ul { animation: none; } }
+@media (min-width: 1001px) { .trust li.dup { display: none; } }
