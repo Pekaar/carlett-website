@@ -106,14 +106,14 @@
     var el = document.createElement('article'); el.className = 'prod';
     var cur = p.variants[0];
     function paint() {
-      el.querySelector('.ph img').src = BASE + cur.img;
-      el.querySelector('.ph img').alt = p.title + ' – ' + cur.color;
+      el.querySelector('.ph .ph-main').src = BASE + cur.img;
+      el.querySelector('.ph .ph-main').alt = p.title + ' – ' + cur.color;
       el.querySelector('.price').innerHTML = chf(cur.price) + (cur.compareAt && Number(cur.compareAt) > Number(cur.price) ? '<s>' + chf(cur.compareAt) + '</s>' : '');
       el.querySelectorAll('.swatches button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.color === cur.color); });
       var url = productUrl(p.handle, cur.id);
       el.querySelectorAll('a.ph, a.plink').forEach(function (l) { l.href = url; });
     }
-    el.innerHTML = '<a class="ph" target="_blank" rel="noopener"><img src="" alt="" loading="lazy"></a>' +
+    el.innerHTML = '<a class="ph" target="_blank" rel="noopener"><img class="ph-main" src="" alt="" loading="lazy">' + (p.hover ? '<img class="ph-hover" src="' + BASE + p.hover + '" alt="" loading="lazy">' : '') + '</a>' +
       '<div class="meta"><span class="stars">★★★★★</span>' + (p.reviews ? p.reviews + ' <span data-t="Bewertungen">' + T('Bewertungen') + '</span>' : '') + '</div>' +
       '<h3><a class="plink" target="_blank" rel="noopener">' + esc(p.title) + '</a></h3><div class="price"></div>' +
       '<div class="swatches" role="group" aria-label="' + T('Farbe') + '">' + p.variants.map(function (v) { return '<button data-color="' + esc(v.color) + '">' + esc(v.color) + '</button>'; }).join('') + '</div>' +
