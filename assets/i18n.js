@@ -236,6 +236,15 @@
     document.querySelectorAll('a[data-policy]').forEach(function (a) {
       a.href = a.href.replace(/shopping-trolley\.ch(\/(fr|en))?\/policies/, 'shopping-trolley.ch' + META[lang].policy + '/policies');
     });
+    paintFlags();
+    try { localStorage.setItem('carlett-lang', lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+  }
+  /* Auf der echten Seite hat jede Sprache eine eigene Adresse (/, /fr/, /en/). */
+  var PATHS = document.documentElement.hasAttribute('data-paths');
+  var BASE = document.documentElement.getAttribute('data-base') || '';
+  var PAGE = document.documentElement.getAttribute('data-lang');
+  function paintFlags() {
     var flag = 'url("data:image/svg+xml,' + encodeURIComponent(FLAGS[lang]) + '")';
     ['', '2'].forEach(function (s) {
       var f = document.getElementById('lang-flag' + s), c = document.getElementById('lang-code' + s);
@@ -243,10 +252,9 @@
       if (c) c.textContent = lang.toUpperCase();
     });
     document.querySelectorAll('.lang-menu a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.lang === lang); });
-    try { localStorage.setItem('carlett-lang', lang); } catch (e) {}
-    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
   function initial() {
+    if (PATHS && PAGE) return PAGE;
     var h = (location.hash || '').slice(1);
     if (h === 'de' || h === 'fr' || h === 'en') return h;
     try { var s = localStorage.getItem('carlett-lang'); if (s) return s; } catch (e) {}
@@ -259,6 +267,7 @@
       if (!b || !m) return;
       b.addEventListener('click', function (e) { e.stopPropagation(); m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden); });
       m.querySelectorAll('a').forEach(function (a) {
+        if (PATHS) { a.href = a.dataset.lang === 'de' ? (BASE || './') : BASE + a.dataset.lang + '/'; a.addEventListener('click', function () { try { localStorage.setItem('carlett-lang', a.dataset.lang); } catch (e) {} }); return; }
         a.addEventListener('click', function (e) { e.preventDefault(); m.hidden = true; b.setAttribute('aria-expanded', 'false'); history.replaceState(null, '', '#' + a.dataset.lang); apply(a.dataset.lang); });
       });
     });
@@ -266,6 +275,6 @@
     window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (IDX[h] !== undefined || h === 'de') apply(h); });
   }
   window.I18N = { t: t, apply: apply, lang: function () { return lang; } };
-  function start() { collect(); menus(); apply(initial()); }
+  function start() { collect(); menus(); var l = initial(); if (PATHS && l === 'de') { lang = 'de'; paintFlags(); document.dispatchEvent(new CustomEvent('langchange', { detail: 'de' })); } else apply(l); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

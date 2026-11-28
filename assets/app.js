@@ -3,6 +3,7 @@
   var CFG = window.CARLETT_CONFIG || {};
   var LIVE = !!CFG.storefrontToken;
   var PRODUCTS = window.CARLETT_PRODUCTS || [];
+  var BASE = document.documentElement.getAttribute('data-base') || '';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var chf = function (n) { return 'CHF ' + Number(n).toFixed(2); };
   var T = function (s, x) { return window.I18N ? window.I18N.t(s, x) : (x === undefined ? s : s.replace('{x}', x)); };
@@ -99,7 +100,7 @@
     var el = document.createElement('article'); el.className = 'prod';
     var cur = p.variants[0];
     function paint() {
-      el.querySelector('.ph img').src = cur.img;
+      el.querySelector('.ph img').src = BASE + cur.img;
       el.querySelector('.ph img').alt = p.title + ' – ' + cur.color;
       el.querySelector('.price').innerHTML = chf(cur.price) + (cur.compareAt && Number(cur.compareAt) > Number(cur.price) ? '<s>' + chf(cur.compareAt) + '</s>' : '');
       el.querySelectorAll('.swatches button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.color === cur.color); });
@@ -112,7 +113,7 @@
     el.querySelectorAll('.swatches button').forEach(function (b) {
       b.onclick = function () { cur = p.variants.filter(function (v) { return v.color === b.dataset.color; })[0]; paint(); };
     });
-    el.querySelector('.add').onclick = function () { add({ id: cur.id, title: p.title, color: cur.color, price: Number(cur.price), img: cur.img }); };
+    el.querySelector('.add').onclick = function () { add({ id: cur.id, title: p.title, color: cur.color, price: Number(cur.price), img: BASE + cur.img }); };
     paint();
     return el;
   }
@@ -169,7 +170,7 @@
   var classic = [true, false, false, false, false, false, false];
   var cmp = $('#compare');
   function paintCompare() {
-    var html = '<div class="cell head" role="columnheader"></div><div class="cell brand first" role="columnheader"><span><img src="assets/img/partner2.png" alt="Carlett"></span></div><div class="cell head" role="columnheader">' + T('Klassische Trolleys') + '</div>';
+    var html = '<div class="cell head" role="columnheader"></div><div class="cell brand first" role="columnheader"><span><img src="' + BASE + 'assets/img/partner2.png" alt="Carlett"></span></div><div class="cell head" role="columnheader">' + T('Klassische Trolleys') + '</div>';
     rows.forEach(function (r, i) {
       var last = i === rows.length - 1 ? ' last' : '';
       html += '<div class="cell" role="rowheader">' + esc(T(r)) + '</div><div class="cell brand' + last + '" role="cell"><span class="yes" aria-label="' + T('ja') + '">✓</span></div><div class="cell" role="cell">' +
