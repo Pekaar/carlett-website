@@ -44,5 +44,6 @@ const L = { de: '', fr: 'fr/', en: 'en/' };
   fs.writeFileSync('docs/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     Object.values(L).map(d => `  <url><loc>${SITE}/${d}</loc></url>`).join('\n') + '\n</urlset>\n');
   fs.writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+  fs.copyFileSync('404-src.html', 'docs/404.html');
   await b.close();
 })();
