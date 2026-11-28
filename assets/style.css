@@ -207,7 +207,7 @@ section { padding-block: 64px; }
 .f-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
 .f-left { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
 .pay { display: flex; flex-wrap: wrap; gap: 8px; }
-.pay img { height: 27px; width: 43px; object-fit: contain; background: var(--white); border-radius: 4px; }
+.pay img { height: 24px; width: auto; }
 
 /* ---------- Warenkorb ---------- */
 .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 40; }
