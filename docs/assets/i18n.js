@@ -145,7 +145,7 @@
     'Carlett im Alltag': ['Carlett au quotidien', 'Carlett in everyday life'],
     'Hund im Carlett-Hundewagen': ['Chien dans la poussette Carlett', 'Dog in a Carlett pet stroller'],
     'Du wirst zu shopping-trolley.ch weitergeleitet': ['Vous allez être redirigé vers shopping-trolley.ch', 'You are being redirected to shopping-trolley.ch'],
-    'Dem offiziellen Carlett-Händler in der Schweiz.': ['Le revendeur officiel Carlett en Suisse.', 'The official Carlett retailer in Switzerland.'],
+    'Der offizielle Carlett-Händler in der Schweiz.': ['Le revendeur officiel Carlett en Suisse.', 'The official Carlett retailer in Switzerland.'],
     'Jetzt weiter': ['Continuer', 'Continue'],
     'Rechtliches': ['Informations légales', 'Legal'],
     'Zahlungsarten': ['Moyens de paiement', 'Payment methods'],
