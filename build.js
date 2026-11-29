@@ -40,7 +40,7 @@ const L = { de: '', fr: 'fr/', en: 'en/' };
     fs.writeFileSync(path.join('docs', dir, 'index.html'), out);
     console.log('geschrieben', path.join('docs', dir, 'index.html'));
   }
-  if (process.env.CNAME) fs.writeFileSync('docs/CNAME', process.env.CNAME + '\n');   // erst setzen, wenn die Domain umgestellt wird: CNAME=carlett.ch node build.js
+  fs.writeFileSync('docs/CNAME', 'carlett.ch\n');   // Domain carlett.ch (seit 29.11.2026)
   fs.writeFileSync('docs/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     Object.values(L).map(d => `  <url><loc>${SITE}/${d}</loc></url>`).join('\n') + '\n</urlset>\n');
   fs.writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
