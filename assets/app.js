@@ -89,7 +89,7 @@
       '<div class="sold-by"><span>' + T('Verkauf und Versand durch') + '</span><img src="' + BASE + 'assets/img/st-logo.png" alt="shopping-trolley.ch" width="150" height="22"><small>' + T('Die Kasse öffnet sich auf shopping-trolley.ch, dem offiziellen Carlett-Vertrieb in der Schweiz.') + '</small></div>' +
       (LIVE ? '' : '<p class="note">' + T('Vorschau: Die Kasse wird aktiv, sobald der Shop-Zugang eingetragen ist.') + '</p>') : '';
     var co = $('#checkout');
-    if (co) co.onclick = function () { if (LIVE && cart.checkoutUrl) location.href = cart.checkoutUrl; else toast(T('In der Vorschau ist die Kasse noch nicht verbunden.')); };
+    if (co) co.onclick = function () { if (LIVE && cart.checkoutUrl) goShop(cart.checkoutUrl, false); else toast(T('In der Vorschau ist die Kasse noch nicht verbunden.')); };
   }
   function openDrawer() { $('#drawer').hidden = false; $('#drawer-bg').hidden = false; }
   function closeDrawer() { $('#drawer').hidden = true; $('#drawer-bg').hidden = true; render(); }
@@ -195,6 +195,41 @@
       var c = li.cloneNode(true); c.classList.add('dup'); c.setAttribute('aria-hidden', 'true'); ul.appendChild(c);
     });
   })();
+
+
+  /* ---------- Hinweis vor Weiterleitung zu shopping-trolley.ch (nur beim ersten Mal pro Besuch) ---------- */
+  var REDIR_KEY = 'carlett_redir_seen';
+  function redirSeen() { try { return sessionStorage.getItem(REDIR_KEY) === '1'; } catch (e) { return false; } }
+  function goShop(url, newTab) {
+    if (redirSeen()) { if (newTab) window.open(url, '_blank', 'noopener'); else location.href = url; return; }
+    var old = $('#redir'); if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'redir'; box.className = 'redir'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<div class="redir-card">' +
+      '<img src="' + BASE + 'assets/img/st-logo.png" alt="shopping-trolley.ch" width="220" height="32">' +
+      '<p class="redir-t">' + T('Du wirst zu shopping-trolley.ch weitergeleitet').replace('shopping-trolley.ch', '<span class="nw">shopping-trolley.ch</span>') + '</p>' +
+      '<p class="redir-s">' + T('Dem offiziellen Carlett-Händler in der Schweiz.') + '</p>' +
+      '<a class="btn redir-go" href="' + esc(url) + '"' + (newTab ? ' target="_blank" rel="noopener"' : '') + '>OK <span class="arr">→</span></a>' +
+      '</div>';
+    document.body.appendChild(box);
+    function close() { if (box.parentNode) box.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(ev) { if (ev.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
+    var go = box.querySelector('.redir-go');
+    go.addEventListener('click', function () { try { sessionStorage.setItem(REDIR_KEY, '1'); } catch (e) {} setTimeout(close, 50); });
+    go.focus();
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.classList.contains('redir-go')) return;
+    var h = a.getAttribute('href') || '';
+    if (!/^https:\/\/(www\.)?shopping-trolley\.ch/.test(h)) return;
+    if (redirSeen()) return;  // Hinweis nur bei der ersten Weiterleitung pro Besuch
+    e.preventDefault();
+    goShop(a.href, a.target === '_blank');
+  });
 
   restore().then(render);
 })();
