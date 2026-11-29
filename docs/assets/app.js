@@ -206,8 +206,8 @@
     var box = document.createElement('div');
     box.id = 'redir'; box.className = 'redir'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
     box.innerHTML = '<div class="redir-card">' +
-      '<img src="' + BASE + 'assets/img/st-logo.png" alt="shopping-trolley.ch" width="220" height="32">' +
       '<p class="redir-t">' + T('Du wirst zu shopping-trolley.ch weitergeleitet').replace('shopping-trolley.ch', '<span class="nw">shopping-trolley.ch</span>') + '</p>' +
+      '<img src="' + BASE + 'assets/img/st-logo.png" alt="shopping-trolley.ch" width="220" height="32">' +
       '<p class="redir-s">' + T('Dem offiziellen Carlett-Händler in der Schweiz.') + '</p>' +
       '<a class="btn redir-go" href="' + esc(url) + '"' + (newTab ? ' target="_blank" rel="noopener"' : '') + '>OK <span class="arr">→</span></a>' +
       '</div>';
