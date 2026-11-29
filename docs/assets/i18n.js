@@ -144,7 +144,7 @@
     'Carlett an einem sonnigen Tag': ['Carlett par une journée ensoleillée', 'Carlett on a sunny day'],
     'Carlett im Alltag': ['Carlett au quotidien', 'Carlett in everyday life'],
     'Hund im Carlett-Hundewagen': ['Chien dans la poussette Carlett', 'Dog in a Carlett pet stroller'],
-    'Du wirst zu shopping-trolley.ch weitergeleitet': ['Vous allez être redirigé vers shopping-trolley.ch', 'You are being redirected to shopping-trolley.ch'],
+    'Du wirst zu shopping-trolley.ch weitergeleitet.': ['Vous allez être redirigé vers shopping-trolley.ch.', 'You are being redirected to shopping-trolley.ch.'],
     'Der offizielle Carlett-Händler in der Schweiz.': ['Le revendeur officiel Carlett en Suisse.', 'The official Carlett retailer in Switzerland.'],
     'Jetzt weiter': ['Continuer', 'Continue'],
     'Rechtliches': ['Informations légales', 'Legal'],

@@ -45,5 +45,10 @@ const L = { de: '', fr: 'fr/', en: 'en/' };
     Object.values(L).map(d => `  <url><loc>${SITE}/${d}</loc></url>`).join('\n') + '\n</urlset>\n');
   fs.writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
   fs.copyFileSync('404-src.html', 'docs/404.html');
+  // Cache-Busting: Versionsnummer an CSS/JS hängen, damit Browser Änderungen sofort laden
+  const V = Date.now().toString(36);
+  for (const f of ['docs/index.html', 'docs/fr/index.html', 'docs/en/index.html']) {
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(assets\/[\w.-]+\.(?:css|js))(?:\?v=\w+)?"/g, '$1?v=' + V + '"'));
+  }
   await b.close();
 })();
